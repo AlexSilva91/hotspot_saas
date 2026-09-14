@@ -15,8 +15,23 @@
 
 /* ---------- HEADER ---------- */
 .contact-header {
-    text-align: center;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
     margin-bottom: 3.5rem;
+    min-height: 360px;
+    padding: 3rem;
+    border: 1px solid var(--border-neon);
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(90deg, rgba(var(--color-canvas-rgb), 0.94) 0%, rgba(var(--color-canvas-rgb), 0.72) 48%, rgba(var(--color-canvas-rgb), 0.24) 100%),
+        var(--image-hero-contact);
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow-xl), var(--glow-brand-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
 }
 
 .contact-tag {
@@ -28,7 +43,7 @@
     color: var(--neon-blue);
     margin-bottom: 1rem;
     padding-bottom: 0.4rem;
-    border-bottom: 1px solid rgba(0,168,232,0.3);
+    border-bottom: 1px solid rgba(var(--color-brand-rgb), 0.3);
 }
 
 .contact-headline {
@@ -46,7 +61,7 @@
     font-size: 1rem;
     color: var(--text-secondary);
     max-width: 500px;
-    margin: 0 auto;
+    margin: 0;
     line-height: 1.7;
 }
 
@@ -112,12 +127,12 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, rgba(0,168,232,0.4), transparent);
+    background: linear-gradient(90deg, rgba(var(--color-brand-rgb), 0.4), transparent);
 }
 
 /* Selected Plan Badge */
 .selected-plan-badge {
-    background: rgba(0,168,232,0.15);
+    background: rgba(var(--color-brand-rgb), 0.15);
     border: 1px solid var(--neon-cyan);
     border-radius: var(--radius-md);
     padding: 0.85rem 1rem;
@@ -143,7 +158,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #FFFFFF;
+    color: var(--color-white);
 }
 
 /* Field groups */
@@ -191,7 +206,7 @@
 .cf-input {
     width: 100%;
     padding: 0.8rem 1rem 0.8rem 2.8rem;
-    background: rgba(6,14,26,0.7);
+    background: rgba(var(--color-canvas-rgb), 0.7);
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-md);
     color: var(--text-primary);
@@ -203,12 +218,12 @@
 
 .cf-input:focus {
     border-color: var(--neon-blue);
-    background: rgba(10,22,40,0.9);
-    box-shadow: 0 0 0 2px rgba(0,168,232,0.12), 0 0 16px rgba(0,168,232,0.12);
+    background: rgba(var(--color-surface-rgb), 0.9);
+    box-shadow: 0 0 0 2px rgba(var(--color-brand-rgb), 0.12), 0 0 16px rgba(var(--color-brand-rgb), 0.12);
 }
 
 .cf-input:hover {
-    border-color: rgba(0,168,232,0.4);
+    border-color: rgba(var(--color-brand-rgb), 0.4);
 }
 
 .cf-input::placeholder { color: var(--text-muted); }
@@ -232,7 +247,7 @@
 .cf-textarea {
     width: 100%;
     padding: 0.9rem 1rem 0.9rem 2.8rem;
-    background: rgba(6,14,26,0.7);
+    background: rgba(var(--color-canvas-rgb), 0.7);
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-md);
     color: var(--text-primary);
@@ -247,11 +262,11 @@
 
 .cf-textarea:focus {
     border-color: var(--neon-blue);
-    background: rgba(10,22,40,0.9);
-    box-shadow: 0 0 0 2px rgba(0,168,232,0.12), 0 0 16px rgba(0,168,232,0.12);
+    background: rgba(var(--color-surface-rgb), 0.9);
+    box-shadow: 0 0 0 2px rgba(var(--color-brand-rgb), 0.12), 0 0 16px rgba(var(--color-brand-rgb), 0.12);
 }
 
-.cf-textarea:hover { border-color: rgba(0,168,232,0.4); }
+.cf-textarea:hover { border-color: rgba(var(--color-brand-rgb), 0.4); }
 
 .cf-textarea::placeholder { color: var(--text-muted); }
 
@@ -293,8 +308,8 @@
     justify-content: center;
     gap: 0.75rem;
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, #25D366, #128C7E);
-    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--color-whatsapp), var(--color-whatsapp-deep));
+    color: var(--color-white);
     border: none;
     border-radius: var(--radius-md);
     font-weight: 800;
@@ -303,7 +318,7 @@
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 0 25px rgba(37,211,102,0.3);
+    box-shadow: 0 0 25px rgba(var(--color-whatsapp-rgb), 0.3);
     position: relative;
     overflow: hidden;
     margin-top: 0.5rem;
@@ -313,14 +328,14 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+    background: linear-gradient(135deg, rgba(var(--color-white-rgb), 0.12), transparent);
     opacity: 0;
     transition: opacity 0.3s;
 }
 
 .cf-submit:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 45px rgba(37,211,102,0.55);
+    box-shadow: 0 0 45px rgba(var(--color-whatsapp-rgb), 0.55);
 }
 
 .cf-submit:hover::before { opacity: 1; }
@@ -367,8 +382,8 @@
 }
 
 .cs-card:hover {
-    border-color: rgba(0,168,232,0.3);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 20px rgba(0,168,232,0.08);
+    border-color: rgba(var(--color-brand-rgb), 0.3);
+    box-shadow: 0 12px 30px rgba(var(--color-black-rgb), 0.4), 0 0 20px rgba(var(--color-brand-rgb), 0.08);
     transform: translateY(-3px);
 }
 
@@ -378,7 +393,7 @@
     font-size: 2rem;
     margin-bottom: 0.75rem;
     display: block;
-    filter: drop-shadow(0 0 8px rgba(0,212,255,0.3));
+    filter: drop-shadow(0 0 8px rgba(var(--color-accent-rgb), 0.3));
 }
 
 .cs-card-title {
@@ -406,17 +421,17 @@
 
 /* WhatsApp card especial */
 .cs-card.is-wa {
-    border-color: rgba(37,211,102,0.25);
-    background: linear-gradient(135deg, rgba(37,211,102,0.05), var(--bg-tertiary));
+    border-color: rgba(var(--color-whatsapp-rgb), 0.25);
+    background: linear-gradient(135deg, rgba(var(--color-whatsapp-rgb), 0.05), var(--bg-tertiary));
 }
 
 .cs-card.is-wa:hover {
-    border-color: rgba(37,211,102,0.5);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 20px rgba(37,211,102,0.12);
+    border-color: rgba(var(--color-whatsapp-rgb), 0.5);
+    box-shadow: 0 12px 30px rgba(var(--color-black-rgb), 0.4), 0 0 20px rgba(var(--color-whatsapp-rgb), 0.12);
 }
 
 .cs-card.is-wa::after {
-    background: linear-gradient(90deg, #25D366, #128C7E);
+    background: linear-gradient(90deg, var(--color-whatsapp), var(--color-whatsapp-deep));
 }
 
 /* Horário card */
@@ -445,7 +460,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.45rem 0;
-    border-bottom: 1px solid rgba(26,58,90,0.5);
+    border-bottom: 1px solid rgba(var(--color-brand-rgb), 0.5);
     font-size: 0.82rem;
 }
 
@@ -464,8 +479,8 @@
     letter-spacing: 1px;
 }
 
-.cs-hour-badge.online { background: rgba(13,158,106,0.2); color: #00FFB3; border: 1px solid rgba(13,158,106,0.3); }
-.cs-hour-badge.offline { background: rgba(74,106,138,0.2); color: var(--text-muted); border: 1px solid rgba(74,106,138,0.3); }
+.cs-hour-badge.online { background: rgba(var(--color-success-rgb), 0.2); color: var(--state-success-text); border: 1px solid rgba(var(--color-success-rgb), 0.3); }
+.cs-hour-badge.offline { background: rgba(var(--color-text-muted-rgb), 0.2); color: var(--text-muted); border: 1px solid rgba(var(--color-text-muted-rgb), 0.3); }
 
 /* Status online indicator */
 .cs-online-status {
@@ -474,7 +489,7 @@
     gap: 0.5rem;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #00FFB3;
+    color: var(--state-success-text);
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-top: 1.25rem;
@@ -485,20 +500,20 @@
 .cs-online-dot {
     width: 8px; height: 8px;
     border-radius: 50%;
-    background: #00FFB3;
-    box-shadow: 0 0 8px #00FFB3;
+    background: var(--state-success-text);
+    box-shadow: 0 0 8px var(--state-success-text);
     animation: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes pulse-dot {
-    0%,100% { box-shadow: 0 0 8px #00FFB3; }
-    50%      { box-shadow: 0 0 18px #00FFB3, 0 0 30px rgba(0,255,179,0.3); }
+    0%,100% { box-shadow: 0 0 8px var(--state-success-text); }
+    50%      { box-shadow: 0 0 18px var(--state-success-text), 0 0 30px rgba(var(--color-success-rgb), 0.3); }
 }
 
 /* ---------- ERROR STATE ---------- */
 .cf-error-msg {
     font-size: 0.72rem;
-    color: #F4A49D;
+    color: var(--state-danger-text);
     margin-top: 0.35rem;
     display: none;
     font-weight: 600;
@@ -506,14 +521,14 @@
 
 .cf-input.has-error,
 .cf-textarea.has-error {
-    border-color: rgba(192,57,43,0.6);
-    box-shadow: 0 0 0 2px rgba(192,57,43,0.1);
+    border-color: rgba(var(--color-danger-rgb), 0.6);
+    box-shadow: 0 0 0 2px rgba(var(--color-danger-rgb), 0.1);
 }
 
 .cf-input.has-error:focus,
 .cf-textarea.has-error:focus {
-    border-color: rgba(192,57,43,0.8);
-    box-shadow: 0 0 0 2px rgba(192,57,43,0.15);
+    border-color: rgba(var(--color-danger-rgb), 0.8);
+    box-shadow: 0 0 0 2px rgba(var(--color-danger-rgb), 0.15);
 }
 
 /* ---------- SUCCESS TOAST ---------- */
@@ -521,18 +536,18 @@
     position: fixed;
     bottom: 2rem;
     right: 2rem;
-    background: linear-gradient(135deg, rgba(13,158,106,0.15), rgba(13,158,106,0.08));
-    border: 1px solid rgba(13,158,106,0.4);
+    background: linear-gradient(135deg, rgba(var(--color-success-rgb), 0.15), rgba(var(--color-success-rgb), 0.08));
+    border: 1px solid rgba(var(--color-success-rgb), 0.4);
     border-radius: var(--radius-lg);
     padding: 1rem 1.5rem;
     display: flex;
     align-items: center;
     gap: 0.75rem;
     font-size: 0.875rem;
-    color: #6EDBB4;
+    color: var(--state-success-text);
     font-weight: 600;
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 20px rgba(13,158,106,0.1);
+    box-shadow: 0 8px 30px rgba(var(--color-black-rgb), 0.5), 0 0 20px rgba(var(--color-success-rgb), 0.1);
     z-index: 9999;
     transform: translateY(100px);
     opacity: 0;
@@ -547,9 +562,9 @@
 .cf-toast-icon { font-size: 1.3rem; }
 
 /* Plan name styles */
-.plan-name-starter { color: #6EDBB4; }
+.plan-name-starter { color: var(--state-success-text); }
 .plan-name-pro { color: var(--neon-cyan); }
-.plan-name-enterprise { color: #FFB347; }
+.plan-name-enterprise { color: var(--state-warning-text); }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 800px) {
@@ -590,7 +605,7 @@
         <!-- ===== FORM ===== -->
         <div class="contact-form-card">
             <div class="cf-title">📋 Seu contato</div>
-            
+
             <!-- Plano selecionado será exibido aqui -->
             <div id="selectedPlanBadge" class="selected-plan-badge" style="display: none;">
                 <span>🎯 Plano de interesse: </span>
@@ -780,7 +795,7 @@
         // First check URL parameters
         const urlParams = new URLSearchParams(window.location.search);
         let plan = urlParams.get('plan');
-        
+
         // If not in URL, check localStorage
         if (!plan) {
             plan = localStorage.getItem('selectedPlan');
@@ -789,7 +804,7 @@
                 localStorage.removeItem('selectedPlan');
             }
         }
-        
+
         // Map plan names to display names
         const planMap = {
             'starter': 'Starter',
@@ -797,7 +812,7 @@
             'enterprise': 'Enterprise',
             'contact': null
         };
-        
+
         return planMap[plan] ? { id: plan, name: planMap[plan] } : null;
     }
 
@@ -806,16 +821,16 @@
     const badge = document.getElementById('selectedPlanBadge');
     const planNameSpan = document.getElementById('selectedPlanName');
     const hiddenPlanInput = document.getElementById('selectedPlan');
-    
+
     if (selectedPlan && selectedPlan.name) {
         // Display the badge
         planNameSpan.textContent = selectedPlan.name;
         planNameSpan.className = `plan-name-${selectedPlan.id}`;
         badge.style.display = 'block';
-        
+
         // Set hidden input value
         hiddenPlanInput.value = selectedPlan.id;
-        
+
         // Add plan info to message placeholder
         const messageField = document.getElementById('cf-message');
         const currentPlaceholder = messageField.placeholder;
@@ -866,8 +881,8 @@
             if (online) {
                 statusEl.textContent = 'Online agora — respondemos em breve';
                 if (dot) {
-                    dot.style.background = '#00FFB3';
-                    dot.style.boxShadow  = '0 0 8px #00FFB3';
+                    dot.style.background = 'var(--state-success-text)';
+                    dot.style.boxShadow  = '0 0 8px var(--state-success-text)';
                 }
             } else {
                 statusEl.textContent = 'Fora do horário — responderemos assim que retornarmos';
@@ -968,7 +983,7 @@
     /* ===== SUBMIT ===== */
     const form = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
-    
+
     if (form) {
         form.addEventListener('submit', function (e) {
             e.preventDefault();

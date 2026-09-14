@@ -34,7 +34,7 @@
 }
 
 .detail-value code {
-    background: rgba(0, 112, 184, 0.2);
+    background: rgba(var(--color-brand-strong-rgb), 0.2);
     padding: 0.2rem 0.4rem;
     border-radius: 4px;
     font-family: var(--font-mono);
@@ -43,8 +43,8 @@
 }
 
 .badge-success {
-    background: rgba(13, 158, 106, 0.18);
-    color: #00FFB3;
+    background: rgba(var(--color-success-rgb), 0.18);
+    color: var(--state-success-text);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
     font-size: 0.75rem;
@@ -52,8 +52,8 @@
 }
 
 .badge-warning {
-    background: rgba(212, 134, 10, 0.18);
-    color: #FFD166;
+    background: rgba(var(--color-warning-rgb), 0.18);
+    color: var(--state-warning-text);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
     font-size: 0.75rem;
@@ -64,7 +64,7 @@
     .detail-item {
         flex-direction: column;
     }
-    
+
     .detail-label {
         width: 100%;
         margin-bottom: 0.25rem;

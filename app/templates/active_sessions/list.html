@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}
+Sessoes Ativas
+{% endblock %}
+
+{% block content %}
+
+{% include "components/flash_messages.html" %}
+
+<div class="page-header">
+    <h2>Sessoes Ativas</h2>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>IP</th>
+                <th>MAC</th>
+                <th>Roteador</th>
+                <th>Login</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for session in sessions %}
+            <tr>
+                <td class="user-email">{{ session.username or "-" }}</td>
+                <td><code>{{ session.ip_address or "-" }}</code></td>
+                <td><span class="badge badge-info">{{ session.mac_address or "-" }}</span></td>
+                <td>
+                    {% if session.router %}
+                        <span class="badge badge-info">{{ session.router.name }}</span>
+                    {% else %}
+                        <span class="badge badge-secondary">Sem roteador</span>
+                    {% endif %}
+                </td>
+                <td>{{ session.login_time | datetime_br if session.login_time else "-" }}</td>
+                <td class="actions">
+                    <form method="POST" action="/active-sessions/{{ session.id }}/disconnect" class="inline-form">
+                        <button type="submit"
+                                class="action-btn action-btn-danger"
+                                onclick="return confirm('Encerrar esta sessao?')"
+                                title="Encerrar sessao ativa">
+                            <svg class="action-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 6L6 18M6 6l12 12"></path>
+                            </svg>
+                            <span class="action-text">Encerrar</span>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="empty-state">
+                    <div class="empty-state-content">
+                        <p>Nenhuma sessao ativa encontrada</p>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -6,10 +6,16 @@
     justify-content: center;
     padding: 2rem;
     position: relative;
+    background:
+        linear-gradient(90deg, rgba(var(--color-canvas-rgb), 0.86), rgba(var(--color-canvas-rgb), 0.42)),
+        var(--image-hero-management);
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--radius-lg);
 }
 
 .login-card {
-    background: rgba(15, 23, 42, 0.8);
+    background: rgba(var(--color-surface-rgb), 0.8);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border-neon);
@@ -19,7 +25,7 @@
     max-width: 420px;
     position: relative;
     overflow: hidden;
-    box-shadow: var(--shadow-xl), 0 0 40px rgba(0, 229, 255, 0.15);
+    box-shadow: var(--shadow-xl), 0 0 40px rgba(var(--color-accent-rgb), 0.15);
     animation: cardAppear 0.6s ease;
 }
 
@@ -40,8 +46,8 @@
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle at center, 
-                               rgba(0, 229, 255, 0.1) 0%, 
+    background: radial-gradient(circle at center,
+                               rgba(var(--color-accent-rgb), 0.1) 0%,
                                transparent 50%);
     animation: rotate 20s linear infinite;
     pointer-events: none;
@@ -62,7 +68,7 @@
 .login-header h2 {
     font-size: 2rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #fff, var(--neon-blue));
+    background: linear-gradient(135deg, var(--color-white), var(--neon-blue));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -147,7 +153,7 @@
 .input-wrapper input:focus {
     outline: none;
     border-color: var(--neon-blue);
-    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(var(--color-accent-rgb), 0.1);
 }
 
 .input-glow {
@@ -157,8 +163,8 @@
     right: 0;
     bottom: 0;
     border-radius: var(--radius-md);
-    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), 
-                               rgba(0, 229, 255, 0.2) 0%, 
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%),
+                               rgba(var(--color-accent-rgb), 0.2) 0%,
                                transparent 50%);
     opacity: 0;
     transition: opacity 0.3s;
@@ -176,7 +182,7 @@
     background: linear-gradient(135deg, var(--accent-primary), var(--neon-blue));
     border: none;
     border-radius: var(--radius-md);
-    color: white;
+    color: var(--color-white);
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
@@ -198,7 +204,7 @@
     width: 0;
     height: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(var(--color-white-rgb), 0.2);
     transform: translate(-50%, -50%);
     transition: width 0.6s, height 0.6s;
 }
@@ -210,7 +216,7 @@
 
 .login-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+    box-shadow: 0 0 30px rgba(var(--color-accent-rgb), 0.5);
 }
 
 .button-icon {
@@ -228,8 +234,8 @@
     left: -10%;
     width: 120%;
     height: 120%;
-    background: radial-gradient(circle at center, 
-                               rgba(255, 255, 255, 0.3) 0%, 
+    background: radial-gradient(circle at center,
+                               rgba(var(--color-white-rgb), 0.3) 0%,
                                transparent 70%);
     opacity: 0;
     transition: opacity 0.3s;
@@ -272,8 +278,8 @@
     right: 20px;
     width: 100px;
     height: 100px;
-    background: radial-gradient(circle, 
-                               rgba(0, 229, 255, 0.1) 0%, 
+    background: radial-gradient(circle,
+                               rgba(var(--color-accent-rgb), 0.1) 0%,
                                transparent 70%);
     border-radius: 50%;
     animation: float 8s ease-in-out infinite;
@@ -287,8 +293,8 @@
     left: 20px;
     width: 80px;
     height: 80px;
-    background: radial-gradient(circle, 
-                               rgba(168, 85, 247, 0.1) 0%, 
+    background: radial-gradient(circle,
+                               rgba(var(--color-electric-rgb), 0.1) 0%,
                                transparent 70%);
     border-radius: 50%;
     animation: float 10s ease-in-out infinite reverse;
@@ -300,7 +306,7 @@
     .login-card {
         padding: 2rem 1.5rem;
     }
-    
+
     .login-header h2 {
         font-size: 1.75rem;
     }

@@ -41,8 +41,8 @@ Planos
                 <td><span class="badge badge-info">{{ plan.max_hotspot_users }}</span></td>
                 <td class="actions">
                     <div class="action-buttons">
-                        <button class="action-btn action-btn-info" 
-                                onclick="document.getElementById('view_{{ plan.id }}').showModal()" 
+                        <button class="action-btn action-btn-info"
+                                onclick="document.getElementById('view_{{ plan.id }}').showModal()"
                                 title="Ver detalhes do plano">
                             <svg class="action-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -52,8 +52,8 @@ Planos
                         </button>
 
                         {% if current_user.is_staff %}
-                        <button class="action-btn action-btn-warning" 
-                                onclick="document.getElementById('edit_{{ plan.id }}').showModal()" 
+                        <button class="action-btn action-btn-warning"
+                                onclick="document.getElementById('edit_{{ plan.id }}').showModal()"
                                 title="Editar plano">
                             <svg class="action-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"/>
@@ -63,8 +63,8 @@ Planos
                         </button>
 
                         <form method="POST" action="/plans/{{ plan.id }}/delete" class="inline-form">
-                            <button type="submit" class="action-btn action-btn-danger" 
-                                    onclick="return confirm('Tem certeza que deseja excluir este plano?')" 
+                            <button type="submit" class="action-btn action-btn-danger"
+                                    onclick="return confirm('Tem certeza que deseja excluir este plano?')"
                                     title="Excluir plano permanentemente">
                                 <svg class="action-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -133,34 +133,15 @@ Planos
 <style>
 /* Estilos específicos para a página de planos */
 .page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
     flex-wrap: wrap;
-    gap: 1rem;
 }
 
 .page-header h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--neon-cyan);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-family: 'Exo 2', var(--font-sans);
     position: relative;
-    display: inline-block;
 }
 
 .page-header h2::after {
     content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 0;
-    width: 60px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
-    border-radius: 2px;
 }
 
 .button-icon {
@@ -180,10 +161,10 @@ Planos
 
 /* Badges para números */
 .badge-info {
-    background: rgba(0, 149, 224, 0.18);
-    color: #60C8F0;
-    border-color: rgba(0, 149, 224, 0.5);
-    box-shadow: 0 0 10px rgba(0, 149, 224, 0.25);
+    background: var(--state-info-bg);
+    color: var(--state-info-text);
+    border-color: var(--state-info-border);
+    box-shadow: 0 0 10px var(--state-info-glow);
     font-size: 0.75rem;
     padding: 0.25rem 0.6rem;
     min-width: 50px;
@@ -217,7 +198,7 @@ Planos
 /* Modal styles para os detalhes */
 .modal-header {
     padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(0, 168, 232, 0.2);
+    border-bottom: 1px solid rgba(var(--color-brand-rgb), 0.2);
     margin-bottom: 1rem;
 }
 
@@ -237,7 +218,7 @@ Planos
 
 .modal-footer {
     padding-top: 1rem;
-    border-top: 1px solid rgba(0, 168, 232, 0.2);
+    border-top: 1px solid rgba(var(--color-brand-rgb), 0.2);
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
@@ -247,7 +228,7 @@ Planos
     display: flex;
     margin-bottom: 1rem;
     padding: 0.5rem 0;
-    border-bottom: 1px solid rgba(0, 168, 232, 0.1);
+    border-bottom: 1px solid rgba(var(--color-brand-rgb), 0.1);
 }
 
 .detail-item:last-child {
@@ -280,20 +261,20 @@ Planos
         flex-direction: column;
         align-items: flex-start;
     }
-    
+
     .page-header h2::after {
         width: 40px;
     }
-    
+
     .detail-item {
         flex-direction: column;
     }
-    
+
     .detail-label {
         width: 100%;
         margin-bottom: 0.25rem;
     }
-    
+
     .modal-header h3 {
         font-size: 1rem;
     }

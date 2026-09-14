@@ -5,12 +5,29 @@
 /* HEADER */
 
 .dashboard-header{
+    position: relative;
+    overflow: hidden;
+    min-height: 210px;
     margin-bottom:2rem;
+    padding: 2rem;
+    border: 1px solid var(--border-neon);
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(90deg, rgba(var(--color-canvas-rgb), 0.94) 0%, rgba(var(--color-canvas-rgb), 0.68) 48%, rgba(var(--color-canvas-rgb), 0.22) 100%),
+        var(--image-hero-operations);
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow-xl), var(--glow-brand-soft);
+    display:flex;
+    align-items:flex-end;
 }
 
 .dashboard-header h1{
-    font-size:28px;
+    font-size:clamp(2rem, 4vw, 3rem);
     margin-bottom:4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 28px rgba(var(--color-accent-rgb), 0.28);
 }
 
 .tenant-label{
@@ -32,7 +49,7 @@
 .kpi-card{
 
     background:var(--bg-secondary);
-    border:1px solid rgba(255,255,255,0.05);
+    border:1px solid rgba(var(--color-white-rgb), 0.05);
 
     padding:1.4rem;
     border-radius:10px;
@@ -45,7 +62,7 @@
 
 .kpi-card:hover{
 
-    border-color:rgba(0,180,255,.4);
+    border-color:rgba(var(--color-accent-rgb), 0.4);
     transform:translateY(-3px);
 
 }
@@ -81,14 +98,14 @@
 
     background:var(--bg-secondary);
     border-radius:10px;
-    border:1px solid rgba(255,255,255,0.05);
+    border:1px solid rgba(var(--color-white-rgb), 0.05);
 
 }
 
 .card-header{
 
     padding:14px 18px;
-    border-bottom:1px solid rgba(255,255,255,0.05);
+    border-bottom:1px solid rgba(var(--color-white-rgb), 0.05);
 
     font-weight:600;
 }
@@ -145,7 +162,7 @@
 .dashboard-table td{
 
     padding:10px;
-    border-top:1px solid rgba(255,255,255,0.05);
+    border-top:1px solid rgba(var(--color-white-rgb), 0.05);
 
 }
 
